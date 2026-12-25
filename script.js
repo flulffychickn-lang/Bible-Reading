@@ -70,6 +70,15 @@ function openLectureDetail(id){
  $("lectureDetailTitle").textContent=item.title;$("lectureDetailDate").textContent=item.date||"No date";$("lectureDetailBody").textContent=item.learning;
  $("lectureDetailDialog").showModal();
 }
+// Close lecture detail when the user taps outside the dialog panel (mobile-friendly).
+["lectureDetailDialog", "lectureDialog"].forEach(id=>{
+ const dialog=$(id);
+ if(dialog){
+  dialog.addEventListener("click",event=>{
+   if(event.target===dialog) dialog.close();
+  });
+ }
+});
 $("editLectureBtn").onclick=()=>{const item=data.lectures.find(x=>x.id===selectedLectureId);$("lectureDetailDialog").close();if(item)openLectureForm(item)};
 function buildShareUrl(param,payload){
  const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
